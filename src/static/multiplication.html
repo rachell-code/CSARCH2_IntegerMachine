@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Integer Multiplication</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body class="pattern">
+    <main>
+        <h1>Multiply</h1>
+        <p class="sub">Multiply two signed integers and watch each add-and-shift step.</p>
+        <nav class="tabs" aria-label="Pages">
+            <a href="../index.html">Home</a>
+            <a href="conversion.html">Convert</a>
+            <a href="multiplication.html" aria-current="page">Multiply</a>
+            <a href="division.html">Divide</a>
+        </nav>
+
+        <section class="panel">
+            <div class="row">
+                <label>Multiplicand
+                    <input id="m-a" value="13" autocomplete="off">
+                </label>
+                <label>Multiplier
+                    <input id="m-b" value="0b1101" autocomplete="off">
+                </label>
+                <label>Data size (bits, 2 to 64)
+                    <input id="m-s" value="4" inputmode="numeric">
+                </label>
+                <button class="go" id="m-go" type="button">Multiply</button>
+            </div>
+            <p class="hint">Type decimals like -13, or binary like 0b1101 (read as two’s complement at its own length).</p>
+            <div class="out" id="m-out"></div>
+        </section>
+    </main>
+    <script src="js/animations.js"></script>
+    <!-- <script src="js/app.js"></script>  -->
+</body>
+</html>

@@ -2,25 +2,23 @@
  * Converts a POSITIVE decimal number into binary with 
  * the exact number of bits. 
  * 
- * @param {*} num positive decimal number input
+ * @param {*} num decimal number input (number or BigInt); its absolute value is converted
  * @returns array representing the binary output
  */
 export function convertToBinary(num) {
    let binaryOutput = [];
    let binaryStack = [];
-   let quotient = Math.abs(num);
+   let quotient = BigInt(num);
+   if(quotient < 0n) quotient = -quotient;
    let remainder = 0;
 
-   while(quotient >= 2){
-        remainder = quotient % 2;
+   while(quotient >= 2n){
+        remainder = Number(quotient % 2n);
         binaryStack.push(remainder);
-
-        if(quotient >= 2) {
-            quotient = Math.floor(quotient/2);
-        }
+        quotient = quotient / 2n;
    }
 
-   binaryStack.push(quotient);
+   binaryStack.push(Number(quotient));
 
    while(binaryStack.length > 0) {
         binaryOutput.push(binaryStack.pop());
@@ -100,10 +98,11 @@ export function convertToTwosComplement(binaryNum) {
  * @returns true if it is within range false if not
  */
 export function isWithinSignedRange(num, size) {
-      const min = -(2 ** (size - 1));
-      const max = (2 ** (size - 1)) - 1;
+      const value = BigInt(num);
+      const min = -(1n << (BigInt(size) - 1n));
+      const max = (1n << (BigInt(size) - 1n)) - 1n;
 
-     if(num >= min && num <= max) {
+     if(value >= min && value <= max) {
           return true;
      }
      return false;
@@ -119,13 +118,12 @@ export function isWithinSignedRange(num, size) {
  * @returns true if it is within range false if not
  */
 export function isWithinUnsignedRange(num, size) {
-    const min = 0;
-    const max = (2 ** size) - 1;
+    const value = BigInt(num);
+    const min = 0n;
+    const max = (1n << BigInt(size)) - 1n;
 
-    if(num >= min && num <= max) {
+    if(value >= min && value <= max) {
         return true;
      } 
     return false;
 }
-
-

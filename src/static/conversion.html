@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Integer Conversion</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body class="pattern">
+    <main>
+        <h1>Convert</h1>
+        <p class="sub">Turn a decimal number into unsigned and signed binary.</p>
+        <nav class="tabs" aria-label="Pages">
+            <a href="../index.html">Home</a>
+            <a href="conversion.html" aria-current="page">Convert</a>
+            <a href="multiplication.html">Multiply</a>
+            <a href="division.html">Divide</a>
+        </nav>
+
+        <section class="panel">
+            <div class="row">
+                <label>Decimal number
+                    <input id="c-n" value="-13" inputmode="text" autocomplete="off">
+                </label>
+                <label>Data size (bits, 2 or more)
+                    <input id="c-b" value="8" inputmode="numeric">
+                </label>
+                <button class="go" id="c-go" type="button">Convert</button>
+            </div>
+            <p class="hint">Enter a whole decimal number such as 13 or -13.</p>
+            <div class="out" id="c-out"></div>
+        </section>
+    </main>
+    <script src="js/animations.js"></script>
+    <!-- <script src="js/app.js"></script>  -->
+</body>
+</html>

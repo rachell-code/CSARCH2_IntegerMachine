@@ -6,7 +6,7 @@ import * as helpers from './helpers.js';
  * 
  * @param {*} num decimal number to be converted
  * @param {*} size intended number of bits
- * @returns array representing the unsigned binary output
+ * @returns array representing the unsigned binary output (throws RangeError if out of range)
  */
 export function convertToUnsigned(num, size) {
 
@@ -16,7 +16,7 @@ export function convertToUnsigned(num, size) {
         return binaryNum;
      } 
 
-     return new Error('Input is outside unsigned range!');
+     throw new RangeError('Input is outside unsigned range!');
 }
 
 /**
@@ -25,7 +25,7 @@ export function convertToUnsigned(num, size) {
  * 
  * @param {*} num decimal number to be converted
  * @param {*} size intended number of bits
- * @returns array representing the signed binary output
+ * @returns array representing the signed binary output (throws RangeError if out of range)
  */
 export function convertToSigned(num, size) {
 
@@ -33,10 +33,11 @@ export function convertToSigned(num, size) {
       let binaryNum = helpers.convertToBinary(num);
       helpers.appendBits(binaryNum, size);
       
-      return helpers.convertToTwosComplement(binaryNum);
+      // positives are already their own two's complement representation
+      return BigInt(num) < 0n ? helpers.convertToTwosComplement(binaryNum) : binaryNum;
    }
 
-   return new Error('Input is outside signed range!');
+   throw new RangeError('Input is outside signed range!');
 }
 
 /*
@@ -79,4 +80,3 @@ signedTest(-2, 4);
 signedTest(-5, 4);
 signedTest(-16, 5);
 */
-

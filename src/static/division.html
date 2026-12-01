@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Integer Division</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body class="pattern">
+    <main>
+        <h1>Divide</h1>
+        <p class="sub">Divide two signed integers with the non-restoring algorithm.</p>
+        <nav class="tabs" aria-label="Pages">
+            <a href="../index.html">Home</a>
+            <a href="conversion.html">Convert</a>
+            <a href="multiplication.html">Multiply</a>
+            <a href="division.html" aria-current="page">Divide</a>
+        </nav>
+
+        <section class="panel">
+            <div class="row">
+                <label>Dividend
+                    <input id="d-a" value="-14" autocomplete="off">
+                </label>
+                <label>Divisor
+                    <input id="d-b" value="0b0011" autocomplete="off">
+                </label>
+                <label>Data size (bits, 2 to 64)
+                    <input id="d-s" value="5" inputmode="numeric">
+                </label>
+                <button class="go" id="d-go" type="button">Divide</button>
+            </div>
+            <p class="hint">Type decimals like -14, or binary like 0b11101 (two’s complement). The remainder takes the dividend’s sign.</p>
+            <div class="out" id="d-out"></div>
+        </section>
+    </main>
+    <script src="js/animations.js"></script>
+    <!-- <script src="js/app.js"></script>  -->
+</body>
+</html>
