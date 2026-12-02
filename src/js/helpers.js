@@ -124,6 +124,34 @@ export function isWithinUnsignedRange(num, size) {
 
     if(value >= min && value <= max) {
         return true;
-     } 
+     }
     return false;
+}
+
+/**
+ * Parses a decimal text input.
+ *
+ * @param {string} text user input
+ * @returns BigInt value (throws TypeError if not a whole number)
+ */
+export function parseDecimal(text) {
+     if(!/^[+-]?\d+$/.test(text.trim())) {
+          throw new TypeError('Enter a whole decimal number such as 13 or -13.');
+     }
+     return BigInt(text.trim());
+}
+
+/**
+ * Parses a data size input.
+ *
+ * @param {string} text user input
+ * @returns number of bits (throws RangeError if invalid)
+ */
+export function parseSize(text) {
+     const size = /^\d+$/.test(text.trim()) ? Number(text) : 0;
+     // shortcut: capped at 4096 bits so a huge size cannot freeze the page, raise if larger sizes are needed
+     if(size < 2 || size > 4096) {
+          throw new RangeError('Data size must be a whole number of bits from 2 to 4096.');
+     }
+     return size;
 }
