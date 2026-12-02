@@ -19,20 +19,20 @@
         </nav>
 
         <section class="panel">
-            <div class="row">
+            <form class="row">
                 <label>Decimal number
                     <input id="c-n" value="-13" inputmode="text" autocomplete="off">
                 </label>
-                <label>Data size (bits, 2 or more)
+                <label>Data size (bits, 2 to 4096)
                     <input id="c-b" value="8" inputmode="numeric">
                 </label>
-                <button class="go" id="c-go" type="button">Convert</button>
-            </div>
+                <button class="go" id="c-go" type="submit">Convert</button>
+            </form>
             <p class="hint">Enter a whole decimal number such as 13 or -13.</p>
             <div class="out" id="c-out"></div>
         </section>
     </main>
-    <script src="js/animations.js"></script>
-    <!-- <script src="js/app.js"></script>  -->
+    <script src="../js/animations.js"></script>
+    <script type="module" src="../js/app.js"></script>
 </body>
 </html>

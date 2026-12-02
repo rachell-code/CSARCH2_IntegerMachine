@@ -19,7 +19,7 @@
         </nav>
 
         <section class="panel">
-            <div class="row">
+            <form class="row">
                 <label>Multiplicand
                     <input id="m-a" value="13" autocomplete="off">
                 </label>
@@ -27,15 +27,15 @@
                     <input id="m-b" value="0b1101" autocomplete="off">
                 </label>
                 <label>Data size (bits, 2 to 64)
-                    <input id="m-s" value="4" inputmode="numeric">
+                    <input id="m-s" value="5" inputmode="numeric">
                 </label>
-                <button class="go" id="m-go" type="button">Multiply</button>
-            </div>
+                <button class="go" id="m-go" type="submit">Multiply</button>
+            </form>
             <p class="hint">Type decimals like -13, or binary like 0b1101 (read as two’s complement at its own length).</p>
             <div class="out" id="m-out"></div>
         </section>
     </main>
-    <script src="js/animations.js"></script>
-    <!-- <script src="js/app.js"></script>  -->
+    <script src="../js/animations.js"></script>
+    <script type="module" src="../js/app.js"></script>
 </body>
 </html>

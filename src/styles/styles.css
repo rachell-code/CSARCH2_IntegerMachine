@@ -1,5 +1,6 @@
 :root{
     --bg:#eef1f4;
+    --pat:#e4e9ee;
     --panel:#fff;
     --ink:#1b2430;
     --mute:#5b6675;
@@ -18,6 +19,7 @@
 @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
         --bg:#12171d;
+        --pat:#182029;
         --panel:#1a222b;
         --ink:#e6ebf0;
         --mute:#9aa7b5;
@@ -33,6 +35,7 @@
 }
 :root[data-theme="dark"]{
     --bg:#12171d;
+    --pat:#182029;
     --panel:#1a222b;
     --ink:#e6ebf0;
     --mute:#9aa7b5;
@@ -46,9 +49,8 @@
     color-scheme:dark;
 }
 .pattern {
-  --pat: #182029;     /* strong lines */
-  --pat-soft: #18202980;  /* half-strength lines */
-  background-color: #12171d;  /* same as --bg */
+  --pat-soft: color-mix(in srgb, var(--pat) 50%, transparent);  /* half-strength lines */
+  background-color: var(--bg);
   background-image:
     linear-gradient(30deg, var(--pat) 12%, transparent 12.5%, transparent 87%, var(--pat) 87.5%, var(--pat)),
     linear-gradient(150deg, var(--pat) 12%, transparent 12.5%, transparent 87%, var(--pat) 87.5%, var(--pat)),
@@ -165,6 +167,7 @@ input{
 .out{
     margin-top:18px;
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     gap:14px;
 }
 .card{
@@ -190,6 +193,7 @@ input{
     border-radius:6px;
     padding:10px 12px;
     font-size:.95rem;
+    overflow-wrap:anywhere;
 }
 .warn{
     color:var(--err);
