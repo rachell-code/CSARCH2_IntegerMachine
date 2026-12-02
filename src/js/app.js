@@ -1,6 +1,9 @@
 import { parseDecimal, parseSize } from './helpers.js';
 import { convertToUnsigned, convertToSigned } from './integerConversion.js';
-import { sequentialMultiply, nonRestoringDivide } from './integerArithmetic.js';
+import { sequentialMultiply, nonRestoringDivide, MAX_SUPPORTED_BITS } from './integerArithmetic.js';
+
+// shortcut: caps Convert so a huge size cannot freeze the page, raise if larger sizes are needed
+const MAX_CONVERT_BITS = 4096;
 
 const $ = (id) => document.getElementById(id);
 
@@ -49,8 +52,14 @@ function operandCards(inputs) {
 
 // Clears old output, runs the process and shows any error it throws
 function onClick(buttonId, outId, process) {
-    $(buttonId)?.addEventListener('click', () => {
-        const out = $(outId);
+    const button = $(buttonId);
+    if (!button) return;
+    const out = $(outId);
+
+    // Edited inputs no longer match the shown result
+    button.form.addEventListener('input', () => out.replaceChildren());
+    button.addEventListener('click', (event) => {
+        event.preventDefault();
         out.replaceChildren();
         try {
             process(out);
@@ -62,7 +71,7 @@ function onClick(buttonId, outId, process) {
 
 onClick('c-go', 'c-out', (out) => {
     const num = parseDecimal($('c-n').value);
-    const size = parseSize($('c-b').value);
+    const size = parseSize($('c-b').value, MAX_CONVERT_BITS);
 
     // Checked separately: a value can fit one representation but not the other
     for (const [title, convert] of [['Unsigned', convertToUnsigned], ['Signed (two’s complement)', convertToSigned]]) {
@@ -75,14 +84,14 @@ onClick('c-go', 'c-out', (out) => {
 });
 
 onClick('m-go', 'm-out', (out) => {
-    const { inputs, steps, result } = sequentialMultiply($('m-a').value, $('m-b').value, Number($('m-s').value));
+    const { inputs, steps, result } = sequentialMultiply($('m-a').value, $('m-b').value, parseSize($('m-s').value, MAX_SUPPORTED_BITS));
     out.innerHTML = operandCards(inputs)
         + card('Steps', stepTable(steps))
         + card('Product', value(result.binary, result.decimalString));
 });
 
 onClick('d-go', 'd-out', (out) => {
-    const { inputs, steps, result } = nonRestoringDivide($('d-a').value, $('d-b').value, Number($('d-s').value));
+    const { inputs, steps, result } = nonRestoringDivide($('d-a').value, $('d-b').value, parseSize($('d-s').value, MAX_SUPPORTED_BITS));
     const overflow = result.overflow
         ? `<p class="warn">Overflow: the quotient needs ${result.quotient.bitWidth} bits.</p>`
         : '';

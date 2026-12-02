@@ -16,7 +16,7 @@ export function convertToUnsigned(num, size) {
         return binaryNum;
      } 
 
-     throw new RangeError('Input is outside unsigned range!');
+     throw new RangeError(`Value ${num} is outside the ${size}-bit unsigned range [0, ${(1n << BigInt(size)) - 1n}].`);
 }
 
 /**
@@ -37,7 +37,7 @@ export function convertToSigned(num, size) {
       return BigInt(num) < 0n ? helpers.convertToTwosComplement(binaryNum) : binaryNum;
    }
 
-   throw new RangeError('Input is outside signed range!');
+   throw new RangeError(`Value ${num} is outside the ${size}-bit signed range [${-(1n << BigInt(size - 1))}, ${(1n << BigInt(size - 1)) - 1n}].`);
 }
 
 /*

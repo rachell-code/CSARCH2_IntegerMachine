@@ -16,7 +16,7 @@
  *   nonRestoringDivide(-14, '0b11101', 4)
  */
 
-const MAX_SUPPORTED_BITS = 64;
+export const MAX_SUPPORTED_BITS = 64;
 
 function assertBits(bits) {
   if (!Number.isInteger(bits) || bits < 2 || bits > MAX_SUPPORTED_BITS) {
@@ -100,7 +100,7 @@ function parseOperand(input, bits, label) {
       }
       value = fromSignedBits(pattern.split('').map(Number));
       format = "binary string (two's complement)";
-    } else if (/^-?\d+$/.test(text)) {
+    } else if (/^[+-]?\d+$/.test(text)) {
       value = BigInt(text);
       format = 'decimal string';
     } else {
@@ -275,7 +275,7 @@ export function sequentialMultiply(inputA, inputB, bits) {
       M: bitsToString(M),
       Q0: q0,
       count,
-      note: `The old A LSB (${beforeA[beforeA.length - 1]}) moved into the Q MSB.`
+      note: `The old A LSB (${Q[0]}) moved into the Q MSB.`
     });
   }
 

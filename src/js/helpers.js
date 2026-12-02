@@ -145,13 +145,13 @@ export function parseDecimal(text) {
  * Parses a data size input.
  *
  * @param {string} text user input
+ * @param {number} max largest allowed size
  * @returns number of bits (throws RangeError if invalid)
  */
-export function parseSize(text) {
+export function parseSize(text, max) {
      const size = /^\d+$/.test(text.trim()) ? Number(text) : 0;
-     // shortcut: capped at 4096 bits so a huge size cannot freeze the page, raise if larger sizes are needed
-     if(size < 2 || size > 4096) {
-          throw new RangeError('Data size must be a whole number of bits from 2 to 4096.');
+     if(size < 2 || size > max) {
+          throw new RangeError(`Data size must be a whole number of bits from 2 to ${max}.`);
      }
      return size;
 }

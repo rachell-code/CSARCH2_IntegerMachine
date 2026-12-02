@@ -19,7 +19,7 @@
         </nav>
 
         <section class="panel">
-            <div class="row">
+            <form class="row">
                 <label>Dividend
                     <input id="d-a" value="-14" autocomplete="off">
                 </label>
@@ -29,9 +29,9 @@
                 <label>Data size (bits, 2 to 64)
                     <input id="d-s" value="5" inputmode="numeric">
                 </label>
-                <button class="go" id="d-go" type="button">Divide</button>
-            </div>
-            <p class="hint">Type decimals like -14, or binary like 0b11101 (two’s complement). The remainder takes the dividend’s sign.</p>
+                <button class="go" id="d-go" type="submit">Divide</button>
+            </form>
+            <p class="hint">Type decimals like -14, or binary like 0b11101 (read as two’s complement at its own length). The remainder takes the dividend’s sign.</p>
             <div class="out" id="d-out"></div>
         </section>
     </main>
