@@ -1,5 +1,7 @@
 # CSARCH2_IntegerMachine
 * https://csarch2-integermachine.onrender.com/
+* Video Walkthrough Youtube Link: https://youtu.be/k-Vunr9kbjs?si=FqRg3-Lr_bfXD5ud
+* 
 ## General Directions:
 * Application platform: Web-based application with a Graphical User Interface (GUI).
 * Programming languages: Any programming language of your choice.
